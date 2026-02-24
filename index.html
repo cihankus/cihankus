@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cihankus</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'JetBrains Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 620px;
+      width: 100%;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .prompt {
+      color: #4ade80;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .bio {
+      color: #6b7280;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      color: #4b5563;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+      padding-left: 2px;
+    }
+
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .project {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .project:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.12);
+      transform: translateX(4px);
+    }
+
+    .project-icon {
+      font-size: 20px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      flex-shrink: 0;
+    }
+
+    .project-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .project-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e6edf3;
+      margin-bottom: 2px;
+    }
+
+    .project-desc {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .project-arrow {
+      color: #374151;
+      font-size: 14px;
+      transition: color 0.15s, transform 0.15s;
+    }
+
+    .project:hover .project-arrow {
+      color: #4ade80;
+      transform: translateX(2px);
+    }
+
+    .project-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .tag-live {
+      color: #4ade80;
+      background: rgba(74,222,128,0.1);
+    }
+
+    .tag-wip {
+      color: #fbbf24;
+      background: rgba(251,191,36,0.1);
+    }
+
+    .links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .links a {
+      color: #4b5563;
+      font-size: 12px;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .links a:hover {
+      color: #4ade80;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: #4ade80;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin: 32px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="prompt">~/cihankus<span class="cursor"></span></div>
+    <div class="name">Cihan Kuş</div>
+    <div class="bio">developer · building things</div>
+
+    <div class="section-label">projects</div>
+    <div class="projects">
+      <a href="/steam" class="project">
+        <div class="project-icon">🎮</div>
+        <div class="project-info">
+          <div class="project-name">Steam Library Dashboard</div>
+          <div class="project-desc">Backlog visualizer, playtime stats, shame index</div>
+        </div>
+        <span class="project-tag tag-live">LIVE</span>
+        <span class="project-arrow">→</span>
+      </a>
+      <a href="https://optifire.xyz" class="project">
+        <div class="project-icon">🔥</div>
+        <div class="project-info">
+          <div class="project-name">OptiFire</div>
+          <div class="project-desc">Cutting stock optimization for manufacturers</div>
+        </div>
+        <span class="project-tag tag-wip">WIP</span>
+        <span class="project-arrow">→</span>
+      </a>
+    </div>
+
+    <hr class="divider">
+
+    <div class="links">
+      <a href="https://github.com/cihankus">github</a>
+    </div>
+  </div>
+</body>
+</html>
